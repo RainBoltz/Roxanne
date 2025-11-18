@@ -4,6 +4,24 @@
 
 ![Version](https://img.shields.io/badge/version-2.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+![Python](https://img.shields.io/badge/python-3.11+-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.109+-green)
+
+> 🐍 **New!** 現在提供現代化 Python/FastAPI 版本！查看 [Python Developer Guide](README_PYTHON.md) 了解詳情。
+
+## 🚀 兩種使用方式
+
+### 1. 靜態版本（原始版本）
+直接打開 `index.html` 即可使用，所有邏輯在瀏覽器中運行。
+
+### 2. Python/FastAPI 版本（推薦）
+具有後端 API、更好的架構、可擴展性和部署選項。
+```bash
+poetry install
+poetry run python -m roxanne.main
+```
+
+詳細說明請參閱 [Python Developer Guide](README_PYTHON.md)。
 
 ## ✨ 特色功能
 
