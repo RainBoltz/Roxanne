@@ -1,20 +1,117 @@
+/* ====================================
+   GLOBAL STYLES & RESET
+   ==================================== */
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0 auto;
   max-width: 800px;
-  padding: 0 20px;
+  padding: 0 20px 80px 20px;
+  font-family: Microsoft JhengHei, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
 }
 
+/* ====================================
+   HEADER & TITLE
+   ==================================== */
+
+h3 {
+  text-align: center;
+  color: white;
+  font-size: 2em;
+  margin: 20px 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 15px 0;
+  z-index: 100;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+/* ====================================
+   RELATIONSHIP STATUS BAR
+   ==================================== */
+
+#relationship-status {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 20px 0;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#mood-indicator {
+  font-size: 2em;
+  cursor: help;
+  transition: transform 0.3s ease;
+}
+
+#mood-indicator:hover {
+  transform: scale(1.2) rotate(10deg);
+}
+
+#affection-level {
+  font-weight: bold;
+  color: #667eea;
+  font-size: 0.9em;
+}
+
+.affection-bar-container {
+  flex: 1;
+  min-width: 200px;
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+#affection-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #84fab0, #8fd3f4);
+  border-radius: 10px;
+  transition: width 0.5s ease, background 0.5s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* ====================================
+   MESSAGE CONTAINERS
+   ==================================== */
+
 .container {
-  border: 2px solid #dedede;
-  background-color: #f1f1f1;
-  border-radius: 5px;
-  padding: 10px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 12px 16px;
   margin: 10px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: relative;
+  max-width: 80%;
+  word-wrap: break-word;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 .darker {
-  border-color: #ccc;
-  background-color: #ddd;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  margin-left: auto;
 }
 
 .container::after {
@@ -23,73 +120,375 @@ body {
   display: table;
 }
 
+/* ====================================
+   AVATAR IMAGES
+   ==================================== */
+
 .container img {
   float: left;
-  max-width: 60px;
+  max-width: 50px;
+  max-height: 50px;
   width: 100%;
-  margin-right: 20px;
+  margin-right: 15px;
   border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  object-fit: cover;
 }
 
 .container img.right {
   float: right;
-  margin-left: 20px;
-  margin-right:0;
+  margin-left: 15px;
+  margin-right: 0;
 }
+
+/* ====================================
+   MESSAGE TEXT
+   ==================================== */
+
+.container p {
+  margin: 5px 0;
+  line-height: 1.6;
+  font-size: 1em;
+}
+
+/* ====================================
+   TIMESTAMPS
+   ==================================== */
 
 .time-right {
   float: right;
-  color: #aaa;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.75em;
+  margin-top: 5px;
 }
 
 .time-left {
   float: left;
-  color: #999;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.75em;
+  margin-top: 5px;
 }
 
-.senders{
-    position:fixed;
-    bottom: 0px;
-    width: 85%;
-    margin: 0 auto;
-    max-width: 800px;
-    padding: 0 20px;
-    text-align: center;
+/* ====================================
+   TYPING INDICATOR
+   ==================================== */
+
+.typing-indicator {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  max-width: 80px !important;
+  padding: 16px 20px !important;
+  animation: fadeIn 0.3s ease-in;
 }
 
-.invisible_block{
-    height: 60px;
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 65px;
 }
 
-input[type=text], select {
+.typing-dots span {
+  width: 8px;
+  height: 8px;
+  background: #667eea;
+  border-radius: 50%;
+  display: inline-block;
+  animation: typingDots 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingDots {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  30% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+/* ====================================
+   MESSAGE ANIMATIONS
+   ==================================== */
+
+.message-fade-in {
+  animation: slideInFade 0.4s ease-out;
+}
+
+@keyframes slideInFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ====================================
+   QUICK REPLIES
+   ==================================== */
+
+.quick-replies {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+  padding: 10px;
+  animation: slideInFade 0.3s ease-out;
+}
+
+.quick-reply-btn {
+  background: white;
+  border: 2px solid #667eea;
+  color: #667eea;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-family: Microsoft JhengHei, sans-serif;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.quick-reply-btn:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.quick-reply-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ====================================
+   INPUT AREA
+   ==================================== */
+
+.senders {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 25px 25px 0 0;
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+  z-index: 50;
+}
+
+.invisible_block {
+  height: 80px;
+}
+
+input[type=text] {
   width: 75%;
   padding: 12px 20px;
-  margin: 8px 0;
-  display: inline;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  margin: 0;
+  display: inline-block;
+  border: 2px solid #e0e0e0;
+  border-radius: 25px;
   box-sizing: border-box;
+  font-size: 1em;
+  font-family: Microsoft JhengHei, sans-serif;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input[type=text]:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 button[type=submit] {
-  background-color: #A9A9A9;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  padding: 14px 20px;
-  margin: 8px 0;
+  padding: 12px 20px;
+  margin: 0 0 0 8px;
   border: none;
-  border-radius: 4px;
+  border-radius: 50%;
   cursor: pointer;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  vertical-align: middle;
 }
 
 button[type=submit]:hover {
-  background-color: #808080;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
+button[type=submit]:active {
+  transform: scale(0.95);
+}
 
+button[type=submit] i {
+  font-size: 1.1em;
+}
 
+/* ====================================
+   SCROLLBAR STYLING
+   ==================================== */
 
+::-webkit-scrollbar {
+  width: 8px;
+}
 
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+}
 
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
 
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.5);
+}
 
+/* ====================================
+   RESPONSIVE DESIGN
+   ==================================== */
 
+@media (max-width: 600px) {
+  body {
+    padding: 0 10px 80px 10px;
+  }
+
+  h3 {
+    font-size: 1.5em;
+  }
+
+  .container {
+    max-width: 90%;
+  }
+
+  .container img {
+    max-width: 40px;
+    max-height: 40px;
+  }
+
+  input[type=text] {
+    width: 70%;
+    font-size: 0.9em;
+  }
+
+  button[type=submit] {
+    width: 44px;
+    height: 44px;
+  }
+
+  #relationship-status {
+    flex-direction: column;
+  }
+
+  .affection-bar-container {
+    width: 100%;
+  }
+}
+
+/* ====================================
+   SPECIAL EFFECTS
+   ==================================== */
+
+/* Pulse animation for achievements */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.achievement {
+  animation: pulse 0.6s ease-in-out;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+  color: white !important;
+}
+
+/* Shimmer effect for high affection */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.high-affection {
+  background: linear-gradient(
+    to right,
+    #ff6b6b 0%,
+    #ff8e53 25%,
+    #ffed4e 50%,
+    #ff8e53 75%,
+    #ff6b6b 100%
+  );
+  background-size: 2000px 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ====================================
+   UTILITIES
+   ==================================== */
+
+.text-center {
+  text-align: center;
+}
+
+.mt-1 {
+  margin-top: 10px;
+}
+
+.mb-1 {
+  margin-bottom: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
+}
