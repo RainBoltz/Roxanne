@@ -2,25 +2,36 @@
 <html>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8">
     <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
     <link rel="stylesheet" type="text/css" href="css/main.css" />
-    <title> Roxanne - text </title>
+    <title>Roxanne - 虛擬女友</title>
 </head>
 <body style="font-family:Microsoft JhengHei !important;">
 
-    <h3 style="text-align: center;"><b>Roxanne &#10084;</b></h3>
+    <h3><b>Roxanne &#10084;</b></h3>
 
-    <div class="invisible_block" id="last_elem"><div>
-    
-    
+    <!-- Relationship Status Bar -->
+    <div id="relationship-status">
+        <div id="mood-indicator" title="Roxanne的心情">😊</div>
+        <div class="affection-bar-container">
+            <div id="affection-bar"></div>
+        </div>
+        <div id="affection-level">好感度: 0%</div>
+    </div>
+
+    <!-- Invisible block for spacing -->
+    <div class="invisible_block" id="last_elem"></div>
+
+    <!-- Input area -->
     <div class="senders">
-        <input type="text" id="user-text-msg"/>
+        <input type="text" id="user-text-msg" placeholder="輸入訊息..."/>
         <button type="submit" onclick="update_msgbox();" id="submit_btn">
             <i class="fas fa-paper-plane"></i>
         </button>
     </div>
-    
+
     <script src="js/main.js"></script>
 </body>
 </html>
